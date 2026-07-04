@@ -1,0 +1,28 @@
+# 环境变量
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 上传文件
+uploads/
+
+# 数据库
+*.db
+
+# 操作系统
+.DS_Store
+Thumbs.db

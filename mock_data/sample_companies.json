@@ -1,0 +1,8 @@
+[
+    {"company": "苹果", "ceo": "蒂姆·库克", "product": "iPhone", "competitor": "三星", "description": "全球最大的科技公司之一"},
+    {"company": "华为", "ceo": "任正非", "product": "Mate系列", "competitor": "苹果", "description": "中国领先的通信技术公司"},
+    {"company": "小米", "ceo": "雷军", "product": "小米手机", "competitor": "华为", "description": "以性价比著称的科技公司"},
+    {"company": "三星", "ceo": "李在镕", "product": "Galaxy系列", "competitor": "苹果", "description": "韩国最大的电子企业"},
+    {"company": "谷歌", "ceo": "桑达尔·皮查伊", "product": "Pixel手机", "competitor": "苹果", "description": "全球最大的搜索引擎公司"},
+    {"company": "微软", "ceo": "萨蒂亚·纳德拉", "product": "Surface", "competitor": "苹果", "description": "全球最大的软件公司之一"}
+]

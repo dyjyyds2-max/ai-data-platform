@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 数据智能平台</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h2>AI 数据智能平台</h2>
+                <p>数据分析 & 知识图谱</p>
+            </div>
+            <div class="menu">
+                <button class="menu-item active" onclick="switchPage('analysis')">数据分析</button>
+                <button class="menu-item" onclick="switchPage('knowledge')">知识图谱</button>
+                <button class="menu-item" onclick="switchPage('qa')">智能问答</button>
+            </div>
+        </div>
+        <div class="main">
+            <!-- 数据分析页面 -->
+            <div class="page active" id="analysisPage">
+                <div class="page-header">
+                    <h3>数据分析</h3>
+                </div>
+                <div class="page-content">
+                    <div class="upload-section">
+                        <div class="upload-box" id="uploadBox">
+                            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                            <div class="upload-icon">📁</div>
+                            <p>点击或拖拽上传 CSV/Excel 文件</p>
+                            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">选择文件</button>
+                        </div>
+                        <div class="upload-form" id="uploadForm" style="display:none;">
+                            <input type="text" id="datasetName" placeholder="数据集名称">
+                            <button class="btn btn-primary" onclick="uploadFile()">上传</button>
+                        </div>
+                    </div>
+
+                    <div class="dataset-section" id="datasetSection" style="display:none;">
+                        <h4>数据预览</h4>
+                        <div class="table-container" id="previewTable"></div>
+                    </div>
+
+                    <div class="analyze-section" id="analyzeSection" style="display:none;">
+                        <h4>数据分析</h4>
+                        <div class="input-group">
+                            <input type="text" id="analyzeQuestion" placeholder="输入分析问题，如：各产品的销售额对比">
+                            <button class="btn btn-primary" onclick="analyzeData()">分析</button>
+                        </div>
+                        <div id="analysisResult" style="display:none;">
+                            <h4>分析结果</h4>
+                            <div id="resultContent"></div>
+                            <div id="chartContainer" style="height: 400px; margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 知识图谱页面 -->
+            <div class="page" id="knowledgePage">
+                <div class="page-header">
+                    <h3>知识图谱</h3>
+                </div>
+                <div class="page-content">
+                    <div class="kg-section">
+                        <h4>选择数据列</h4>
+                        <p class="hint">选择包含实体信息的列进行知识抽取</p>
+                        <div id="columnCheckboxes"></div>
+                        <button class="btn btn-primary" onclick="extractKnowledge()">抽取知识图谱</button>
+                    </div>
+
+                    <div class="kg-graph" id="kgGraphSection" style="display:none;">
+                        <h4>知识图谱</h4>
+                        <div class="graph-stats" id="graphStats"></div>
+                        <div id="graphContainer" style="height: 500px; border: 1px solid #ddd; border-radius: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 智能问答页面 -->
+            <div class="page" id="qaPage">
+                <div class="page-header">
+                    <h3>智能问答</h3>
+                </div>
+                <div class="page-content">
+                    <div class="qa-section">
+                        <div class="qa-hint">
+                            <p>基于知识图谱进行智能问答</p>
+                            <p class="hint">请先在"知识图谱"页面抽取知识</p>
+                        </div>
+                        <div class="chat-container">
+                            <div class="messages" id="qaMessages">
+                                <div class="message bot">
+                                    <div class="avatar">AI</div>
+                                    <div class="content">您好！我是知识图谱问答助手，请问有什么可以帮助您的？</div>
+                                </div>
+                            </div>
+                            <div class="input-area">
+                                <input type="text" id="qaInput" placeholder="输入问题..." onkeypress="handleQAKeyPress(event)">
+                                <button onclick="askQuestion()">发送</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
